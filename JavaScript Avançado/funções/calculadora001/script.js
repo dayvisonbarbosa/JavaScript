@@ -12,76 +12,75 @@ const select = document.getElementById("select");
 const num1 = document.getElementById("num1");
 const num2 = document.getElementById("num2");
 
-function adicionarHistorico(n1, operador, n2, resultado) {
-    const opcao = document.createElement("option");
-
-    opcao.textContent = `${n1} ${operador} ${n2} = ${resultado}`;
-
-    select.appendChild(opcao);
-
+function limparCampos() {
     num1.value = "";
     num2.value = "";
-
     num1.focus();
+}
+
+function adicionarHistorico(n1, operador, n2, resultado) {
+    const opcao = document.createElement("option");
+    opcao.textContent = `${n1} ${operador} ${n2} = ${resultado}`;
+    select.appendChild(opcao);
+    limparCampos();
 }
 
 function obterNumeros() {
     if (num1.value === "" || num2.value === "") {
-        window.alert("Digite dois números primeiro.")
+        window.alert("Digite dois números primeiro.");
         return null;
     }
 
-    return {
-        n1: Number(num1.value),
-        n2: Number(num2.value)
-    };
+    const n1 = Number(num1.value);
+    const n2 = Number(num2.value);
+
+    if (Number.isNaN(n1) || Number.isNaN(n2)) {
+        window.alert("Valores inválidos.");
+        return null;
+    }
+
+    return { n1, n2 };
 }
 
 const somar = () => {
     const numeros = obterNumeros();
-
     if (!numeros) return;
 
-    const resultado = n1 + n2;
-    adicionarHistorico(n1, "+", n2, resultado);
-}
+    const { n1, n2 } = numeros;
+    adicionarHistorico(n1, "+", n2, n1 + n2);
+};
 
 const subtrair = () => {
     const numeros = obterNumeros();
-
     if (!numeros) return;
 
-    const resultado = n1 - n2;
-    adicionarHistorico(n1, "-", n2, resultado);
-}
+    const { n1, n2 } = numeros;
+    adicionarHistorico(n1, "-", n2, n1 - n2);
+};
 
 const multiplicar = () => {
     const numeros = obterNumeros();
-
     if (!numeros) return;
 
-    const resultado = n1 * n2;
-    adicionarHistorico(n1, "*", n2, resultado);
-}
+    const { n1, n2 } = numeros;
+    adicionarHistorico(n1, "*", n2, n1 * n2);
+};
 
 const dividir = () => {
     const numeros = obterNumeros();
-
     if (!numeros) return;
-    
+
+    const { n1, n2 } = numeros;
+
     if (n2 === 0) {
         window.alert("Impossível dividir por 0.");
-
-        num1.value = "";
-        num2.value = "";
-
-        num1.focus();
-    } else {
-        const resultado = n1 / n2;
-
-        adicionarHistorico(n1, "/", n2, resultado);
+        limparCampos();
+        return;
     }
-}
+
+    adicionarHistorico(n1, "/", n2, n1 / n2);
+};
+
 
 
 
