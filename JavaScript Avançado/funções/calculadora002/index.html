@@ -3,29 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora</title>
+    <title>Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <section id="calculadora">
-        <div id="painel"></div>
-        <button id="um" onclick="um()">1</button>
-        <button id="dois" onclick="dois()">2</button>
-        <button id="tres" onclick="tres()">3</button>
-        <button id="quatro" onclick="quatro()">4</button>
-        <button id="cinco" onclick="cinco()">5</button>
-        <button id="seis" onclick="seis()">6</button>
-        <button id="sete" onclick="sete()">7</button>
-        <button id="oito" onclick="oito()">8</button>
-        <button id="nove" onclick="nove()">9</button>
-        <button id="zero" onclick="zero()">0</button>
-        <button id="somar" onclick="somar()">+</button>
-        <button id="subtrair" onclick="subtrair()">-</button>
-        <button id="multi" onclick="multi()">*</button>
-        <button id="divi" onclick="divi()">/</button>
-        <button id="igual" onclick="igual()">=</button>
-    </section>
-
+    <h1>Dayvison Barbosa</h1>
+    <div class="calculator">
+        <input type="text" disabled id="display">
+        <div class="box-buttons">
+            <button onclick="clean()">C</button>
+            <button onclick="back()">&lt;</button>
+            <button onclick="insertToDisplay(`/`)">/</button>
+            <button onclick="insertToDisplay(`*`)">*</button>
+            <button onclick="insertToDisplay(`7`)">7</button>
+            <button onclick="insertToDisplay(`8`)">8</button>
+            <button onclick="insertToDisplay(`9`)">9</button>
+            <button onclick="insertToDisplay(`-`)">-</button>
+            <button onclick="insertToDisplay(`4`)">4</button>
+            <button onclick="insertToDisplay(`5`)">5</button>
+            <button onclick="insertToDisplay(`6`)">6</button>
+            <button onclick="insertToDisplay(`+`)">+</button>
+            <button onclick="insertToDisplay(`1`)">1</button>
+            <button onclick="insertToDisplay(`2`)">2</button>
+            <button onclick="insertToDisplay(`3`)">3</button>
+            <button id="zero" onclick="insertToDisplay(`0`)">0</button>
+            <button onclick="insertToDisplay(`.`)">.</button>
+            <button id="res" onclick="result()">=</button>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>

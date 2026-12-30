@@ -44,6 +44,41 @@ function subtrair() { prepararOperacao("-"); }
 function multi() { prepararOperacao("*"); }
 function divi() { prepararOperacao("/"); }
 
+function limparTudo() {
+    array = [];
+    numero = "";
+    acabouDeCalcular = false;
+    painel.textContent = "";
+}
+
+function apagarUltimo() {
+    // Se acabou de mostrar "expr = resultado", limpar tudo evita deixar um estado inconsistente
+    if (acabouDeCalcular) {
+        limparTudo();
+        return;
+    }
+
+    // 1. Se há dígitos sendo montados no número atual, remove o último dígito dele
+    if (numero.length > 0) {
+        numero = numero.slice(0, -1);
+        painel.textContent = painel.textContent.slice(0, -1);
+        return;
+    }
+
+    // 2. Se o número atual está vazio mas há tokens no array, remove o último operador
+    // e devolve o número anterior para "numero" para você poder editá-lo
+    if (array.length >= 2) {
+        const ultimoToken = array[array.length - 1];
+
+        if (typeof ultimoToken === "string") {
+            array.pop(); // remove o operador (ex.: "+")
+            const numeroAnterior = array.pop(); // recupera o número anterior (ex.: 10)
+            numero = String(numeroAnterior);
+            painel.textContent = painel.textContent.slice(0, -1);
+        }
+    }
+}
+
 function calcularSequencia(tokens) {
     let total = tokens[0];
 
@@ -77,10 +112,7 @@ function igual() {
 
     if (resultado.erro) {
         window.alert(resultado.erro);
-        array = [];
-        numero = "";
-        painel.textContent = "";
-        acabouDeCalcular = false;
+        limparTudo();
         return;
     }
 
@@ -90,6 +122,7 @@ function igual() {
     numero = String(resultado.total);
     acabouDeCalcular = true;
 }
+
 
 
 
