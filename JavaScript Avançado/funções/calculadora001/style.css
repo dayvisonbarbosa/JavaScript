@@ -38,14 +38,16 @@ button {
 #calc {
     display: flex;
     justify-content: space-evenly;
+    align-items: center;
     grid-column: 1 / 4;
     grid-row: 1 / 2;
 }
 
-input {
+.num {
     width: 80px;
-    border: 1px solid black;
-    padding: 3px;
+    height: 30px;
+    border: 2px solid black;
+    border-radius: 8px;
 }
 
 #mais {
